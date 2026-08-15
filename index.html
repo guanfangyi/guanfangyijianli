@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0,viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1b4b" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="管芳谊 - 个人简历，智能制造工程专业，AI工具应用与销售经验">
+<title>管芳谊 - 个人简历</title>
+<style>
+/* ========== CSS Variables ========== */
+:root {
+  --primary: #4f46e5;
+  --primary-light: #6366f1;
+  --primary-dark: #3730a3;
+  --secondary: #06b6d4;
+  --secondary-light: #22d3ee;
+  --accent: #f59e0b;
+  --accent-2: #ec4899;
+  --bg: #fafafc;
+  --bg-card: rgba(255,255,255,0.85);
+  --bg-glass: rgba(255,255,255,0.6);
+  --bg-alt: #f1f5f9;
+  --text: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --border: rgba(226,232,240,0.8);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+  --shadow-lg: 0 16px 40px rgba(0,0,0,0.1);
+  --shadow-xl: 0 24px 56px rgba(0,0,0,0.12);
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --max-width: 1200px;
+  --nav-height: 70px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b0f1a;
+  --bg-card: rgba(15,23,42,0.9);
+  --bg-glass: rgba(15,23,42,0.7);
+  --bg-alt: #1e293b;
+  --text: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border: rgba(51,65,85,0.8);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow: 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.5);
+  --shadow-lg: 0 16px 40px rgba(0,0,0,0.6);
+  --shadow-xl: 0 24px 56px rgba(0,0,0,0.7);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 20px);
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  background: var(--bg);
+  background-size: 400% 400%;
+  color: var(--text);
+  line-height: 1.7;
+  transition: background var(--transition), color var(--transition);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  position: relative;
+  touch-action: manipulation;
+  -webkit-overflow-scrolling: touch;
+}
+/* 流动渐变背景 */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -1;
+  background: linear-gradient(135deg, rgba(99,102,241,0.04), rgba(6,182,212,0.03), rgba(236,72,153,0.03), rgba(245,158,11,0.02));
+  background-size: 400% 400%;
+  animation: flowingGradient 15s ease infinite;
+  pointer-events: none;
+}
+[data-theme="dark"] body::before {
+  background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(6,182,212,0.06), rgba(236,72,153,0.05), rgba(245,158,11,0.04));
+  background-size: 400% 400%;
+}
+@keyframes flowingGradient {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 100% 0%; }
+  50% { background-position: 100% 100%; }
+  75% { background-position: 0% 100%; }
+  100% { background-position: 0% 50%; }
+}
+
+a { color: var(--primary); text-decoration: none; transition: color var(--transition); }
+a:hover { color: var(--primary-light); }
+
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 28px; position: relative; z-index: 2; }
+
+/* ========== Scroll Progress Bar ========== */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent-2));
+  z-index: 10000; transition: width 0.1s linear;
+  border-radius: 0 2px 2px 0;
+}
+
+/* ========== Navbar ========== */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: var(--nav-height);
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+  transition: all var(--transition);
+  will-change: transform;
+  transform: translateZ(0);
+}
+.navbar .container { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+.nav-brand { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.nav-links { display: flex; align-items: center; gap: 2px; list-style: none; }
+.nav-links a {
+  padding: 10px 16px; border-radius: var(--radius-sm);
+  font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);
+  transition: all var(--transition); position: relative;
+  min-height: 44px; display: inline-flex; align-items: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
+  width: 0; height: 2px; border-radius: 1px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transition: width var(--transition);
+}
+.nav-links a:hover, .nav-links a.active { color: var(--primary); }
+.nav-links a:hover::after, .nav-links a.active::after { width: 60%; }
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+.nav-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--bg-glass);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  -webkit-tap-highlight-color: transparent;
+  color: var(--text-secondary); cursor: pointer;
+  transition: all var(--transition); font-size: 1.05rem;
+}
+.nav-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); transform: scale(1.1); }
+.mobile-menu-btn { display: none; }
+
+/* ========== Hero ========== */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: calc(var(--nav-height) + 40px) 0 80px;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(160deg, #eef2ff 0%, #e0f2fe 30%, #f0fdf4 60%, #fefce8 100%);
+}
+[data-theme="dark"] .hero-bg {
+  background: linear-gradient(160deg, #0f172a 0%, #0c1d3b 30%, #0a1628 60%, #1a0a2e 100%);
+}
+.hero-orb {
+  position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.5;
+  animation: orbFloat 8s ease-in-out infinite;
+  will-change: transform;
+  transform: translateZ(0);
+}
+.hero-orb-1 { width: 500px; height: 500px; background: rgba(99,102,241,0.2); top: -20%; right: -10%; animation-delay: 0s; }
+.hero-orb-2 { width: 350px; height: 350px; background: rgba(6,182,212,0.2); bottom: -10%; left: -5%; animation-delay: -3s; }
+.hero-orb-3 { width: 250px; height: 250px; background: rgba(236,72,153,0.15); top: 40%; left: 50%; animation-delay: -6s; }
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -30px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+.hero-content { display: flex; align-items: center; gap: 60px; flex-wrap: wrap; }
+.hero-text { flex: 1; min-width: 300px; }
+.hero-text .greeting {
+  display: inline-block; padding: 6px 16px; border-radius: 20px;
+  font-size: 0.85rem; font-weight: 600; background: rgba(99,102,241,0.1);
+  color: var(--primary); margin-bottom: 16px; letter-spacing: 0.5px;
+}
+.hero-text h1 { font-size: 3.2rem; font-weight: 900; letter-spacing: -2px; line-height: 1.1; margin-bottom: 12px; }
+.hero-text h1 .gradient-text { background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent-2) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero-text .subtitle { font-size: 1.15rem; color: var(--text-secondary); margin-bottom: 20px; font-weight: 400; line-height: 1.6; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.hero-tag {
+  padding: 7px 18px; border-radius: 24px; font-size: 0.8rem; font-weight: 600;
+  background: var(--bg-glass); backdrop-filter: blur(10px);
+  border: 1px solid var(--border); color: var(--text-secondary);
+  transition: all var(--transition);
+}
+.hero-tag:hover { color: var(--primary); border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.hero-avatar-wrap {
+  position: relative; flex-shrink: 0;
+  animation: avatarFloat 6s ease-in-out infinite;
+}
+@keyframes avatarFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+.hero-avatar-glow {
+  position: absolute; inset: -15px; border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--primary), var(--secondary), var(--accent-2), var(--primary));
+  animation: glowSpin 4s linear infinite; filter: blur(20px); opacity: 0.6;
+  will-change: transform;
+}
+@keyframes glowSpin { 100% { transform: rotate(360deg); } }
+.hero-avatar {
+  width: 220px; height: 220px; border-radius: 50%; object-fit: cover;
+  border: 4px solid rgba(255,255,255,0.8); position: relative; z-index: 1;
+  box-shadow: var(--shadow-xl); transition: transform var(--transition);
+}
+.hero-avatar:hover { transform: scale(1.05); }
+.hero-avatar-ring {
+  position: absolute; inset: -8px; border-radius: 50%;
+  border: 3px dashed rgba(99,102,241,0.3);
+  animation: ringSpin 20s linear infinite;
+  will-change: transform;
+}
+@keyframes ringSpin { 100% { transform: rotate(360deg); } }
+
+/* ========== Buttons ========== */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 28px; border-radius: 50px; font-size: 0.9rem;
+  font-weight: 700; cursor: pointer; transition: all var(--transition);
+  border: none; text-decoration: none; line-height: 1;
+  position: relative; overflow: hidden;
+  min-height: 44px; min-width: 44px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.btn::after {
+  content: ''; position: absolute; inset: 0; background: rgba(255,255,255,0.2);
+  transform: translateX(-100%) skewX(-15deg); transition: transform 0.5s;
+}
+.btn:hover::after { transform: translateX(100%) skewX(-15deg); }
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff; box-shadow: 0 4px 20px rgba(79,70,229,0.4);
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(79,70,229,0.5); }
+.btn-outline {
+  background: transparent; color: var(--text);
+  border: 2px solid var(--border); backdrop-filter: blur(10px);
+}
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-3px); }
+.btn-ghost {
+  background: var(--bg-glass); color: var(--text);
+  backdrop-filter: blur(10px); border: 1px solid var(--border);
+}
+.btn-ghost:hover { background: var(--bg-card); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+/* ========== Section Common ========== */
+.section { padding: 80px 0; position: relative; overflow: hidden; content-visibility: auto; contain-intrinsic-size: auto 500px; }
+.section-label {
+  display: inline-block; padding: 5px 16px; border-radius: 20px;
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 2px; margin-bottom: 8px;
+  background: rgba(99,102,241,0.1); color: var(--primary);
+}
+.section-header { text-align: center; margin-bottom: 56px; }
+.section-header h2 { font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; }
+.section-header p { color: var(--text-secondary); font-size: 0.95rem; max-width: 500px; margin: 0 auto; }
+
+/* ========== Scroll Reveal ========== */
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ========== Highlights ========== */
+.highlights-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px;
+}
+.highlight-card {
+  background: var(--bg-glass); backdrop-filter: blur(16px);
+  border-radius: var(--radius-lg); padding: 32px 24px;
+  border: 1px solid var(--border); transition: all var(--transition);
+  position: relative; overflow: hidden; text-align: center;
+  will-change: transform;
+  transform: translateZ(0);
+}
+.highlight-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent-2));
+}
+.highlight-card:hover {
+  transform: translateY(-8px); box-shadow: var(--shadow-xl);
+  border-color: var(--primary-light);
+}
+.highlight-icon {
+  font-size: 2.5rem; margin-bottom: 12px; display: block;
+}
+.highlight-value { font-size: 2.5rem; font-weight: 900; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1.1; }
+.highlight-label { font-size: 0.9rem; font-weight: 700; color: var(--text); margin: 4px 0; }
+.highlight-desc { font-size: 0.8rem; color: var(--text-muted); }
+
+/* ========== Tabs ========== */
+.tabs { display: flex; gap: 6px; margin-bottom: 36px; justify-content: center; flex-wrap: wrap; }
+.tab-btn {
+  padding: 10px 24px; border-radius: 50px; border: 1px solid var(--border);
+  background: var(--bg-glass); cursor: pointer; font-size: 0.88rem;
+  font-weight: 600; color: var(--text-secondary); font-family: inherit;
+  transition: all var(--transition); backdrop-filter: blur(10px);
+  min-height: 44px; -webkit-tap-highlight-color: transparent;
+}
+.tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff; border-color: transparent; box-shadow: 0 4px 16px rgba(79,70,229,0.4);
+}
+.tab-panel { display: none; animation: fadeSlideIn 0.4s ease; }
+.tab-panel.active { display: block; }
+@keyframes fadeSlideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ========== Timeline Cards ========== */
+.timeline-item {
+  background: var(--bg-glass); backdrop-filter: blur(16px);
+  border-radius: var(--radius-lg); padding: 30px 34px; margin-bottom: 22px;
+  border: 1px solid var(--border); transition: all var(--transition);
+  position: relative; border-left: 5px solid transparent;
+  border-image: linear-gradient(180deg, var(--primary), var(--secondary)) 1;
+}
+.timeline-item:hover { transform: translateX(6px); box-shadow: var(--shadow-lg); }
+.timeline-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+.timeline-title { font-size: 1.2rem; font-weight: 700; }
+.timeline-subtitle { font-size: 0.9rem; color: var(--primary); font-weight: 600; }
+.timeline-meta { font-size: 0.85rem; color: var(--text-muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.timeline-list { list-style: none; padding: 0; }
+.timeline-list li {
+  position: relative; padding-left: 22px; font-size: 0.9rem;
+  color: var(--text-secondary); margin-bottom: 8px; line-height: 1.7;
+}
+.timeline-list li::before {
+  content: ''; position: absolute; left: 0; top: 10px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--secondary); box-shadow: 0 0 8px rgba(6,182,212,0.5);
+}
+
+/* ========== Project Cards ========== */
+.projects-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px;
+}
+.project-card {
+  background: var(--bg-glass); backdrop-filter: blur(16px);
+  border-radius: var(--radius-lg); overflow: hidden;
+  border: 1px solid var(--border); transition: all var(--transition);
+  perspective: 1000px;
+  will-change: transform;
+  transform: translateZ(0);
+}
+.project-card-inner { padding: 28px; transition: transform 0.3s ease; }
+.project-card:hover {
+  transform: translateY(-6px); box-shadow: var(--shadow-xl);
+  border-color: var(--primary-light);
+}
+.project-card:hover .project-card-inner { transform: rotateX(2deg) rotateY(-2deg); }
+.project-card .project-icon { font-size: 2.5rem; margin-bottom: 16px; }
+.project-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
+.project-card .project-meta { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px; }
+.project-card .project-desc { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7; }
+.project-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.project-tech span {
+  padding: 5px 12px; border-radius: 16px; font-size: 0.75rem;
+  background: rgba(99,102,241,0.1); color: var(--primary); font-weight: 600;
+}
+
+/* ========== Skills ========== */
+.skills-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;
+}
+.skill-category {
+  background: var(--bg-glass); backdrop-filter: blur(16px);
+  border-radius: var(--radius-lg); padding: 28px;
+  border: 1px solid var(--border);
+}
+.skill-category h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+.skill-bar { margin-bottom: 16px; }
+.skill-bar-header { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.85rem; }
+.skill-bar-name { color: var(--text); font-weight: 600; }
+.skill-bar-level { color: var(--text-muted); }
+.skill-bar-track { height: 8px; border-radius: 4px; background: var(--bg-alt); overflow: hidden; }
+.skill-bar-fill {
+  height: 100%; border-radius: 4px; width: 0;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transition: width 1.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+  box-shadow: 0 0 10px rgba(99,102,241,0.3);
+}
+.skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-tag {
+  padding: 7px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+  background: var(--bg-alt); color: var(--text-secondary);
+  border: 1px solid var(--border); transition: all var(--transition);
+}
+.skill-tag:hover { background: rgba(99,102,241,0.1); color: var(--primary); border-color: var(--primary); transform: translateY(-2px); }
+
+/* ========== Education ========== */
+.edu-card {
+  background: var(--bg-glass); backdrop-filter: blur(16px);
+  border-radius: var(--radius-lg); padding: 30px 34px;
+  border: 1px solid var(--border); margin-bottom: 20px;
+}
+.edu-card h3 { font-size: 1.15rem; font-weight: 700; }
+.edu-card .edu-meta { font-size: 0.85rem; color: var(--text-muted); margin: 6px 0 14px; }
+
+/* ========== Certificate Gallery ========== */
+.cert-section { margin-top: 40px; }
+.cert-section h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+.cert-gallery {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px;
+}
+.cert-gallery-item {
+  position: relative; border-radius: var(--radius); overflow: hidden;
+  cursor: pointer; aspect-ratio: 3/4; border: 2px solid var(--border);
+  transition: all var(--transition); background: var(--bg-alt);
+}
+.cert-gallery-item:hover {
+  transform: scale(1.05); box-shadow: var(--shadow-xl);
+  border-color: var(--primary); z-index: 2;
+}
+.cert-gallery-item img {
+  width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;
+}
+.cert-gallery-item:hover img { transform: scale(1.1); }
+.cert-gallery-item .cert-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 12px; background: linear-gradient(transparent, rgba(0,0,0,0.7));
+  color: #fff; font-size: 0.75rem; font-weight: 600;
+  opacity: 0; transition: opacity var(--transition);
+}
+.cert-gallery-item:hover .cert-overlay { opacity: 1; }
+.cert-highlight {
+  grid-column: span 2; aspect-ratio: auto;
+}
+@media (max-width: 768px) {
+  .cert-highlight { grid-column: span 1; }
+}
+
+/* ========== Lightbox ========== */
+.lightbox {
+  position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,0.92);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden; transition: all 0.3s ease;
+  cursor: pointer;
+}
+.lightbox.open { opacity: 1; visibility: visible; }
+.lightbox img { max-width: 90vw; max-height: 85vh; border-radius: var(--radius); box-shadow: var(--shadow-xl); }
+.lightbox-close {
+  position: absolute; top: 20px; right: 28px; font-size: 2rem;
+  color: #fff; cursor: pointer; z-index: 1; width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: rgba(255,255,255,0.1); border: none;
+  transition: background var(--transition);
+}
+.lightbox-close:hover { background: rgba(255,255,255,0.2); }
+.lightbox-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  font-size: 2rem; color: #fff; cursor: pointer;
+  width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: rgba(255,255,255,0.1); border: none;
+  transition: background var(--transition);
+}
+.lightbox-nav:hover { background: rgba(255,255,255,0.25); }
+.lightbox-nav.prev { left: 20px; }
+.lightbox-nav.next { right: 20px; }
+
+/* ========== Footer ========== */
+.footer {
+  padding: 36px 0; text-align: center; border-top: 1px solid var(--border);
+  color: var(--text-muted); font-size: 0.85rem;
+  background: var(--bg-glass); backdrop-filter: blur(16px);
+}
+
+/* ========== Back to Top ========== */
+.back-to-top {
+  position: fixed; bottom: 28px; right: 28px; z-index: 999;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff; border: none; cursor: pointer; font-size: 1.2rem;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(79,70,229,0.4); opacity: 0;
+  visibility: hidden; transition: all var(--transition); transform: translateY(12px);
+}
+.back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover { transform: translateY(-4px) scale(1.1); box-shadow: 0 8px 30px rgba(79,70,229,0.5); }
+
+/* ========== Toast ========== */
+.toast {
+  position: fixed; top: 90px; left: 50%; transform: translateX(-50%);
+  background: var(--text); color: var(--bg); padding: 14px 28px;
+  border-radius: 50px; font-size: 0.9rem; font-weight: 600;
+  z-index: 2000; opacity: 0; transition: opacity var(--transition);
+  pointer-events: none; box-shadow: var(--shadow-lg);
+}
+.toast.show { opacity: 1; }
+
+/* ========== Print ========== */
+@media print {
+  .navbar, .back-to-top, .hero-orb, .hero-avatar-ring, .hero-avatar-glow,
+  .scroll-progress, .lightbox, .btn-outline, .mobile-menu-btn { display: none !important; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .hero { min-height: auto; padding: 20px 0; }
+  .hero-bg { background: none !important; }
+  .hero-text h1 { font-size: 20pt; }
+  .hero-text h1 .gradient-text { -webkit-text-fill-color: #000; color: #000; }
+  .section { padding: 20px 0; break-inside: avoid; }
+  .highlight-card, .timeline-item, .project-card, .skill-category, .edu-card, .cert-gallery-item {
+    box-shadow: none; break-inside: avoid; border: 1px solid #ddd; backdrop-filter: none;
+  }
+  .highlight-card:hover, .timeline-item:hover, .project-card:hover { transform: none; }
+  .tab-panel { display: block !important; margin-bottom: 16px; }
+  .tab-btn { display: none; }
+  .tab-btn.active { display: inline-block; }
+  .container { max-width: 100%; padding: 0 16px; }
+  .cert-gallery { grid-template-columns: repeat(4, 1fr); }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ========== Reduced Motion ========== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ========== Mobile ========== */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex; flex-direction: column; position: absolute;
+    top: var(--nav-height); left: 0; right: 0;
+    background: var(--bg-glass); backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border); padding: 16px;
+    box-shadow: var(--shadow-lg); z-index: 999;
+  }
+  .mobile-menu-btn { display: flex; }
+  .hero { min-height: auto; padding: calc(var(--nav-height) + 30px) 0 50px; }
+  .hero-content { flex-direction: column-reverse; text-align: center; gap: 30px; }
+  .hero-text h1 { font-size: 2.2rem; }
+  .hero-avatar { width: 150px; height: 150px; }
+  .hero-avatar-glow { inset: -10px; }
+  .hero-actions { justify-content: center; }
+  .hero-tags { justify-content: center; }
+  .highlights-grid { grid-template-columns: 1fr 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .cert-gallery { grid-template-columns: repeat(2, 1fr); }
+  .timeline-header { flex-direction: column; }
+  .section { padding: 50px 0; }
+  .section-header { margin-bottom: 36px; }
+  .section-header h2 { font-size: 1.6rem; }
+  .lightbox-nav { display: none; }
+}
+@media (max-width: 480px) {
+  .highlights-grid { grid-template-columns: 1fr; }
+  .cert-gallery { grid-template-columns: repeat(2, 1fr); }
+  .hero-text h1 { font-size: 1.8rem; }
+}
+
+/* ========== Particle Canvas Background ========== */
+#particleCanvas {
+  position: fixed; top: 0; left: 0; width: 100%;
+  height: 100%; z-index: 0; pointer-events: none; opacity: 0.6;
+}
+[data-theme="dark"] #particleCanvas { opacity: 0.4; }
+
+/* ========== Section Decorations (Absolute, scrolls with page) ========== */
+.section-decor {
+  position: absolute; z-index: 1; pointer-events: none; opacity: 0;
+  animation: decorBounce 4s ease-in-out infinite;
+  transition: opacity 0.6s;
+}
+.section-decor.visible { opacity: 0.75; }
+.section-decor:hover { opacity: 1; transform: scale(1.2); }
+[data-theme="dark"] .section-decor { filter: brightness(1.2); }
+
+@keyframes decorBounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(-18px) rotate(5deg); }
+  60% { transform: translateY(-8px) rotate(-3deg); }
+  85% { transform: translateY(-22px) rotate(2deg); }
+}
+@keyframes decorWiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(8deg); }
+  75% { transform: rotate(-8deg); }
+}
+@keyframes decorPopIn {
+  0% { transform: scale(0) rotate(-30deg); opacity: 0; }
+  60% { transform: scale(1.2) rotate(5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 0.75; }
+}
+@keyframes decorFloatX {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  33% { transform: translateX(15px) translateY(-10px); }
+  66% { transform: translateX(-15px) translateY(10px); }
+}
+
+/* ========== Cartoon Character Stickers (inline SVG) ========== */
+.cartoon-sticker {
+  position: absolute; z-index: 1; pointer-events: none;
+  animation: decorFloatX 6s ease-in-out infinite;
+  opacity: 0; transition: opacity 0.6s;
+}
+.cartoon-sticker.visible { opacity: 0.8; }
+.cartoon-sticker:hover { animation: decorWiggle 0.5s ease-in-out; }
+
+/* ========== Wave Dividers ========== */
+.wave-divider {
+  position: relative; height: 80px; overflow: hidden; z-index: 1;
+  pointer-events: none;
+}
+.wave-divider svg { position: absolute; bottom: 0; width: 100%; height: 100%; }
+.wave-divider.top svg { bottom: auto; top: 0; transform: rotate(180deg); }
+
+/* ========== Sparkle Trail ========== */
+.sparkle {
+  position: fixed; pointer-events: none; z-index: 9999;
+  width: 8px; height: 8px; border-radius: 50%; opacity: 0;
+  animation: sparkleAnim 1.2s ease-out forwards;
+}
+@keyframes sparkleAnim {
+  0% { opacity: 1; transform: scale(1) translate(0, 0); }
+  100% { opacity: 0; transform: scale(0) translate(var(--sx), var(--sy)); }
+}
+
+/* ========== Section Background Decor Circles ========== */
+.bg-decor-ring {
+  position: absolute; z-index: 0; opacity: 0.05; pointer-events: none;
+  border-radius: 50%; border: 2px solid var(--primary);
+}
+.bg-decor-ring.r1 { width: 400px; height: 400px; top: -100px; right: -120px; animation: orbFloat 10s ease-in-out infinite; }
+.bg-decor-ring.r2 { width: 250px; height: 250px; bottom: -60px; left: -80px; border-color: var(--secondary); animation: orbFloat 12s ease-in-out infinite reverse; }
+.bg-decor-ring.r3 { width: 180px; height: 180px; top: 30%; right: 5%; border-color: var(--accent-2); animation: orbFloat 8s ease-in-out infinite; }
+.bg-decor-ring.r4 { width: 300px; height: 300px; top: 20%; left: -60px; border-color: var(--accent); animation: orbFloat 14s ease-in-out infinite reverse; }
+
+/* ========== Starry Sky Background ========== */
+.starry-bg {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(1px 1px at 10% 8%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 20% 15%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1.5px 1.5px at 30% 5%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 45% 12%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 55% 25%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1.5px 1.5px at 65% 8%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 75% 18%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 85% 6%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1.5px 1.5px at 95% 14%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 15% 35%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1px 1px at 35% 28%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 50% 40%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1.5px 1.5px at 70% 32%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 90% 38%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1px 1px at 5% 50%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 25% 55%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1.5px 1.5px at 40% 48%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 60% 52%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1px 1px at 80% 58%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 12% 72%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1.5px 1.5px at 33% 68%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 52% 75%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1px 1px at 68% 70%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 88% 78%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1px 1px at 18% 85%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1px 1px at 45% 88%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1.5px 1.5px at 72% 90%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1px 1px at 92% 85%, rgba(255,255,255,0.3), transparent);
+  animation: starTwinkle 4s ease-in-out infinite alternate;
+}
+[data-theme="dark"] .starry-bg {
+  background:
+    radial-gradient(1px 1px at 10% 8%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 20% 15%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1.5px 1.5px at 30% 5%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 45% 12%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 55% 25%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1.5px 1.5px at 65% 8%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 75% 18%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 85% 6%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1.5px 1.5px at 95% 14%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 15% 35%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 35% 28%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 50% 40%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1.5px 1.5px at 70% 32%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 90% 38%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 5% 50%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 25% 55%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1.5px 1.5px at 40% 48%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 60% 52%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 80% 58%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 12% 72%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1.5px 1.5px at 33% 68%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 52% 75%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 68% 70%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 88% 78%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 18% 85%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 45% 88%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1.5px 1.5px at 72% 90%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 92% 85%, rgba(255,255,255,0.5), transparent);
+}
+@keyframes starTwinkle {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.7; }
+}
+  position: absolute; inset: 0; z-index: 0; opacity: 0.03; pointer-events: none;
+  background-image:
+    linear-gradient(var(--primary) 1px, transparent 1px),
+    linear-gradient(90deg, var(--primary) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+</style>
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Particle Background -->
+<canvas id="particleCanvas"></canvas>
+<!-- Starry Sky -->
+<div class="starry-bg"></div>
+
+<!-- ========== Navbar ========== -->
+<nav class="navbar" role="navigation" aria-label="主导航">
+  <div class="container">
+    <a href="#hero" class="nav-brand">管芳谊</a>
+    <ul class="nav-links" id="navLinks" role="menubar">
+      <li role="none"><a href="#hero" role="menuitem">首页</a></li>
+      <li role="none"><a href="#highlights" role="menuitem">亮点</a></li>
+      <li role="none"><a href="#experience" role="menuitem">经历</a></li>
+      <li role="none"><a href="#projects" role="menuitem">项目</a></li>
+      <li role="none"><a href="#skills" role="menuitem">技能</a></li>
+      <li role="none"><a href="#education" role="menuitem">教育</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">&#9776;</button>
+      <button class="nav-btn" id="themeToggle" aria-label="切换深色模式">&#127769;</button>
+      <button class="nav-btn" id="printBtn" aria-label="打印简历">&#128424;</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== Hero ========== -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+  <div class="section-decor" style="top:20%;left:4%;font-size:2.5rem;animation-delay:0s;">&#11088;</div>
+  <div class="section-decor" style="top:60%;right:25%;font-size:2rem;animation-delay:-2s;">&#127775;</div>
+  <div class="section-decor" style="bottom:15%;left:10%;font-size:1.8rem;animation-delay:-4s;">&#128640;</div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text">
+        <span class="greeting">&#128075; 你好，我是</span>
+        <h1><span class="gradient-text">管芳谊</span></h1>
+        <p class="subtitle">AI赋能实践者 &#183; 销售新锐 &#183; 重庆理工大学准大一新生<br>用AI重新定义效率，用艺术点亮生活</p>
+        <div class="hero-tags" id="heroTags"></div>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="emailBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            复制邮箱
+          </button>
+          <a class="btn btn-outline" href="tel:13514120023">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            135-1412-0023
+          </a>
+        </div>
+      </div>
+      <div class="hero-avatar-wrap">
+        <div class="hero-avatar-glow"></div>
+        <div class="hero-avatar-ring"></div>
+        <img class="hero-avatar" src="帅照.jpg" alt="管芳谊头像" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentElement.querySelector('.hero-avatar-glow').style.display='none';this.parentElement.querySelector('.hero-avatar-ring').style.display='none';">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Highlights ========== -->
+<section class="section" id="highlights">
+  <div class="bg-decor-ring r1"></div>
+  <div class="bg-decor-ring r2"></div>
+  <div class="grid-pattern"></div>
+  <div class="section-decor" style="top:10%;right:8%;font-size:2.5rem;">&#127800;</div>
+  <div class="section-decor" style="top:60%;left:3%;font-size:2rem;">&#128150;</div>
+  <div class="section-decor" style="bottom:15%;right:15%;font-size:1.8rem;animation-delay:-2s;">&#127752;</div>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Highlights</span>
+      <h2>亮点成果</h2>
+      <p>用数据说话，用结果证明</p>
+    </div>
+    <div class="highlights-grid" id="highlightsGrid"></div>
+    <!-- 装饰 -->
+    <div class="cartoon-sticker" style="top:45%;left:50%;width:60px;height:60px;transform:translateX(-50%);animation-delay:-2s;">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="50,5 61,35 95,35 68,55 78,88 50,68 22,88 32,55 5,35 39,35" fill="#F8BBD0" stroke="#EC407A" stroke-width="2"/>
+        <circle cx="50" cy="45" r="8" fill="#FCE4EC" opacity="0.8"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Experience ========== -->
+<section class="section" id="experience">
+  <div class="bg-decor-ring r1" style="border-color:var(--secondary);top:-80px;left:-100px;"></div>
+  <div class="section-decor" style="top:8%;right:7%;font-size:2.3rem;animation-delay:-1.5s;">&#128188;</div>
+  <div class="section-decor" style="bottom:20%;left:5%;font-size:2rem;animation-delay:-3.5s;">&#128049;</div>
+  <!-- 装饰 -->
+  <div class="cartoon-sticker" style="top:15%;right:3%;width:70px;height:70px;">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#818cf8" stroke-width="2" stroke-dasharray="8 4"/>
+      <text x="50" y="58" text-anchor="middle" font-size="36" fill="#818cf8">&#9834;</text>
+      <circle cx="30" cy="25" r="4" fill="#22d3ee" opacity="0.6"/>
+      <circle cx="75" cy="70" r="3" fill="#f472b6" opacity="0.5"/>
+    </svg>
+  </div>
+  <div class="cartoon-sticker" style="bottom:10%;left:3%;width:60px;height:60px;animation-delay:-3s;">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(50,50) rotate(-15)">
+        <path d="M0,-40 Q10,-20 0,0 Q-10,-20 0,-40" fill="#22d3ee" opacity="0.7"/>
+        <path d="M0,-40 Q-10,-20 0,0 Q10,-20 0,-40" fill="#818cf8" opacity="0.5"/>
+      </g>
+      <circle cx="50" cy="50" r="5" fill="#fbbf24"/>
+    </svg>
+  </div>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Experience</span>
+      <h2>工作 / 实习经历</h2>
+    </div>
+    <div class="tabs reveal reveal-delay-1" id="expTabs" role="tablist" aria-label="经历分类"></div>
+    <div id="expPanels"></div>
+    <!-- 中间装饰 -->
+    <div class="cartoon-sticker" style="top:50%;left:50%;width:55px;height:55px;transform:translate(-50%,-50%);animation-delay:-2.5s;z-index:0;">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 6"/>
+        <circle cx="50" cy="50" r="25" fill="none" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="6 3"/>
+        <circle cx="50" cy="50" r="8" fill="#818cf8" opacity="0.6"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Projects ========== -->
+<section class="section" id="projects">
+  <div class="bg-decor-ring r2" style="top:30%;right:-80px;opacity:0.04;"></div>
+  <div class="section-decor" style="top:5%;left:5%;font-size:2rem;animation-delay:-1s;">&#128187;</div>
+  <div class="section-decor" style="bottom:25%;right:8%;font-size:2.5rem;animation-delay:-3s;">&#128640;</div>
+  <!-- 装饰 -->
+  <div class="cartoon-sticker" style="bottom:5%;right:5%;width:65px;height:65px;animation-delay:-2s;">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(50,50)">
+        <path d="M0,-40 L8,-12 L38,-12 L14,6 L22,36 L0,16 L-22,36 L-14,6 L-38,-12 L-8,-12 Z" fill="#818cf8" opacity="0.5" stroke="#4f46e5" stroke-width="1.5"/>
+      </g>
+    </svg>
+  </div>
+  <div class="cartoon-sticker" style="top:20%;left:2%;width:55px;height:55px;animation-delay:-4.5s;">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(50,50) rotate(10)">
+        <path d="M0,-35 Q15,-10 0,0 Q-15,-10 0,-35" fill="#22d3ee" opacity="0.6"/>
+        <path d="M0,-35 Q-15,-10 0,0 Q15,-10 0,-35" fill="#818cf8" opacity="0.4"/>
+        <circle cx="0" cy="0" r="4" fill="#fbbf24"/>
+      </g>
+      <circle cx="20" cy="20" r="3" fill="#f472b6" opacity="0.5"/>
+      <circle cx="80" cy="75" r="2" fill="#fbbf24" opacity="0.5"/>
+    </svg>
+  </div>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Projects</span>
+      <h2>项目经历</h2>
+    </div>
+    <div class="tabs reveal reveal-delay-1" id="projTabs" role="tablist" aria-label="项目分类"></div>
+    <div id="projPanels"></div>
+  </div>
+</section>
+
+<!-- ========== Skills ========== -->
+<section class="section" id="skills">
+  <div class="bg-decor-ring r3"></div>
+  <div class="bg-decor-ring r4"></div>
+  <div class="section-decor" style="top:5%;left:6%;font-size:2.2rem;animation-delay:-1s;">&#10024;</div>
+  <div class="section-decor" style="bottom:10%;right:4%;font-size:2rem;animation-delay:-3s;">&#127775;</div>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Skills</span>
+      <h2>技能矩阵</h2>
+    </div>
+    <div class="skills-grid" id="skillsGrid"></div>
+  </div>
+</section>
+
+<!-- ========== Education & Certs ========== -->
+<section class="section" id="education">
+  <div class="bg-decor-ring r3" style="opacity:0.04;top:10%;left:-60px;"></div>
+  <div class="bg-decor-ring r4" style="opacity:0.04;bottom:5%;right:-80px;"></div>
+  <div class="grid-pattern"></div>
+  <div class="section-decor" style="top:3%;right:6%;font-size:2.3rem;animation-delay:-0.5s;">&#127891;</div>
+  <div class="section-decor" style="bottom:15%;left:4%;font-size:2rem;animation-delay:-2.5s;">&#127942;</div>
+  <!-- 装饰 -->
+  <div class="cartoon-sticker" style="top:15%;right:3%;width:75px;height:75px;animation-delay:-1s;">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(50,50)">
+        <path d="M0,-42 L10,-15 L40,-15 L16,5 L26,38 L0,18 L-26,38 L-16,5 L-40,-15 L-10,-15 Z" fill="#fbbf24" opacity="0.5" stroke="#f59e0b" stroke-width="1.5"/>
+        <circle cx="0" cy="0" r="6" fill="#f472b6" opacity="0.6"/>
+      </g>
+      <circle cx="15" cy="20" r="2.5" fill="#818cf8" opacity="0.5"/>
+      <circle cx="85" cy="80" r="2" fill="#22d3ee" opacity="0.5"/>
+    </svg>
+  </div>
+  <div class="cartoon-sticker" style="top:40%;left:5%;width:70px;height:70px;animation-delay:-1s;">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(50,50) rotate(20)">
+        <path d="M0,-38 Q12,-10 0,0 Q-12,-10 0,-38" fill="#f472b6" opacity="0.5"/>
+        <path d="M0,-38 Q-12,-10 0,0 Q12,-10 0,-38" fill="#818cf8" opacity="0.4"/>
+        <circle cx="0" cy="0" r="4" fill="#fbbf24" opacity="0.7"/>
+      </g>
+      <circle cx="70" cy="25" r="3" fill="#22d3ee" opacity="0.4"/>
+      <circle cx="25" cy="70" r="2" fill="#f472b6" opacity="0.3"/>
+    </svg>
+  </div>
+  <div class="cartoon-sticker" style="bottom:25%;right:8%;width:65px;height:65px;animation-delay:-3.5s;">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="40" fill="none" stroke="#f472b6" stroke-width="2" stroke-dasharray="5 5"/>
+      <circle cx="50" cy="50" r="25" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="3 4"/>
+      <circle cx="50" cy="50" r="10" fill="#818cf8" opacity="0.4"/>
+      <circle cx="50" cy="50" r="4" fill="#fbbf24" opacity="0.6"/>
+    </svg>
+  </div>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Education</span>
+      <h2>教育背景与证书</h2>
+    </div>
+    <div id="educationContent"></div>
+  </div>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer class="footer">
+  <div class="container">
+    <p>&copy; 2026 管芳谊 &#183; 更新于 2026年8月 &#183; 辽宁海城 &#183; 重庆</p>
+  </div>
+</footer>
+
+<!-- ========== Back to Top ========== -->
+<button class="back-to-top" id="backToTop" aria-label="返回顶部">&#8593;</button>
+
+<!-- ========== Lightbox ========== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
+  <button class="lightbox-close" id="lightboxClose" aria-label="关闭">&times;</button>
+  <button class="lightbox-nav prev" id="lightboxPrev" aria-label="上一张">&#8249;</button>
+  <button class="lightbox-nav next" id="lightboxNext" aria-label="下一张">&#8250;</button>
+  <img src="" alt="" id="lightboxImg">
+</div>
+
+<!-- ========== Toast ========== -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ========== Resume Data ========== */
+var resume = {
+  name: '管芳谊',
+  phone: '135-1412-0023',
+  email: '2512481887@qq.com',
+  location: '辽宁海城 / 重庆',
+  tags: ['AI工具应用', '网站开发', '销售达人', '钢琴十级', 'PPT高效制作', '社群运营'],
+  highlights: [
+    { icon: '\uD83D\uDE80', value: '600%', label: 'PPT制作效率提升', desc: 'AI驱动方案将传统3小时缩短至30分钟' },
+    { icon: '\uD83C\uDFC6', value: 'P2', label: '星辰科技高级合伙人', desc: '从初级销售快速晋升至核心销售骨干' },
+    { icon: '\uD83D\uDC65', value: '100+', label: '累计服务客户', desc: '客户满意度达95%以上，复购率超30%' },
+    { icon: '\uD83C\uDFB9', value: '十级', label: '钢琴演奏证书', desc: '代表最高业余演奏水平，长期坚持与艺术修养' },
+    { icon: '\uD83E\uDD16', value: '3+', label: 'AI认证证书', desc: '涵盖AI应用能力、提示词工程等专业认证' }
+  ],
+  experiences: [
+    {
+      id: 'exp1', company: '星辰科技', role: '高级合伙人（P2）',
+      period: '2025.07 – 至今', location: '辽宁海城', category: 'work',
+      points: [
+        '从初级销售起步，凭借出色的销售业绩与团队协作能力，快速晋升至P2高级合伙人，成为公司核心销售骨干',
+        '独立负责客户开发与维护，通过精准需求分析与个性化方案推荐，累计促成电脑及周边设备销售成交额稳步增长，客户满意度达95%以上',
+        '深度参与产品选品与定价策略讨论，基于一线市场反馈提出3项优化建议并被采纳，推动单品利润率提升约15%',
+        '建立并维护私域客户社群，通过定期分享产品知识与优惠活动，实现社群复购率超30%',
+        '协助新人培训与带教，累计指导5+名新入职销售成员，帮助其中2人快速达成首月开单目标'
+      ]
+    },
+    {
+      id: 'exp2', company: '浪尖社区', role: '校园推广大使',
+      period: '2025.09 – 至今', location: '线上', category: 'campus',
+      points: [
+        '负责浪尖社区（由浩源学长创立）在本地高校及青年群体中的品牌推广与用户增长，通过线上线下多渠道实现用户持续增长',
+        '策划并执行校园推广活动3场，包括社群裂变、知识分享直播、线下沙龙等，单场活动最高参与人数取得突破',
+        '独立运营个人推广渠道，通过内容输出与人脉运营，推广业绩稳居团队前列',
+        '收集用户反馈并整理产品优化建议10+条，其中3条被社区运营团队采纳并落地，有效提升了用户留存率'
+      ]
+    }
+  ],
+  projects: [
+    {
+      id: 'proj1', name: 'AI驱动的个人品牌网站搭建', icon: '\uD83C\uDF10',
+      period: '2026.06 – 2026.08', category: 'tech',
+      desc: '利用AI辅助工具从零独立完成个人品牌展示网站的策划、设计、编码与部署全流程，实现一周内快速上线。网站采用现代化响应式设计，兼容PC端与移动端，集成AI对话机器人作为智能客服。',
+      tech: ['HTML/CSS', 'JavaScript', 'AI辅助编程', 'Cursor', 'ChatGPT', '响应式设计']
+    },
+    {
+      id: 'proj2', name: 'AI智能PPT生成方案设计与实践', icon: '\uD83D\uDCCA',
+      period: '2026.03 – 2026.06', category: 'tech',
+      desc: '设计了一套AI驱动的PPT高效生成方案，整合AI文案生成、智能排版与图片合成三大模块。为师生及外部客户制作各类演示文稿30+份，平均制作时间从传统3小时缩短至30分钟，效率提升600%。',
+      tech: ['AI文案生成', '智能排版', 'PPT设计', '流程优化', '客户服务']
+    }
+  ],
+  skills: [
+    {
+      category: 'AI工具应用', icon: '\uD83E\uDD16', type: 'bars',
+      items: [
+        { name: 'ChatGPT / AI对话', level: 90 },
+        { name: 'AI辅助PPT制作', level: 95 },
+        { name: 'AI辅助网站开发', level: 80 },
+        { name: 'AI内容创作', level: 85 }
+      ]
+    },
+    {
+      category: '办公与技术', icon: '\uD83D\uDCBB', type: 'bars',
+      items: [
+        { name: 'PowerPoint', level: 95 },
+        { name: 'Word / Excel', level: 85 },
+        { name: 'HTML / CSS', level: 70 },
+        { name: 'JavaScript基础', level: 55 }
+      ]
+    },
+    {
+      category: '销售与沟通', icon: '\uD83D\uDCC8', type: 'tags',
+      items: [
+        { name: '客户需求挖掘' }, { name: '产品推介与成交' },
+        { name: '私域社群运营' }, { name: '客户关系维护' },
+        { name: '新人培训带教' }, { name: '市场反馈分析' }
+      ]
+    },
+    {
+      category: '艺术与素养', icon: '\uD83C\uDFA8', type: 'tags',
+      items: [
+        { name: '钢琴演奏（十级）' }, { name: '视觉审美' },
+        { name: '品牌展示设计' }, { name: '中文（母语）' },
+        { name: '英语' }, { name: '团队协作' }
+      ]
+    }
+  ],
+  education: {
+    school: '重庆理工大学', degree: '本科', major: '智能制造工程',
+    period: '2026.09 – 2030.06（预计）', location: '重庆',
+    points: [
+      '高考成绩优异，成功考入重庆理工大学全日制本科，具备扎实的数理基础与逻辑思维能力',
+      '主动学习前沿技术，入学前已系统掌握AI工具链应用，具备独立完成复杂项目的能力',
+      '积极参与校内创新创业实践与社团活动，注重理论与实践结合，持续拓展跨学科视野'
+    ]
+  },
+  // 钢琴证书图片 (2.jpg - 9.jpg, 0.jpg)
+  pianoCerts: [
+    { file: '2.jpg', label: '钢琴证书 1' },
+    { file: '3.jpg', label: '钢琴证书 2' },
+    { file: '4.jpg', label: '钢琴证书 3' },
+    { file: '5.jpg', label: '钢琴证书 4' },
+    { file: '6.jpg', label: '钢琴证书 5' },
+    { file: '7.jpg', label: '钢琴证书 6' },
+    { file: '8.jpg', label: '钢琴证书 7' },
+    { file: '9.jpg', label: '钢琴证书 8' },
+    { file: '0.jpg', label: '钢琴证书 9' }
+  ],
+  // AI证书
+  aiCert: { file: '1.jpg', label: 'AI应用能力认证' },
+  // 荣誉证书与奖杯
+  honorCert: { file: '10.jpg', label: '荣誉证书与奖杯' }
+};
+
+/* ========== DOM Ready ========== */
+document.addEventListener('DOMContentLoaded', function() {
+  initTheme();
+  initScrollProgress();
+  initParticles();
+  initFloatingDecors();
+  initSparkles();
+  renderHero();
+  renderHighlights();
+  renderExperience();
+  renderProjects();
+  renderSkills();
+  renderEducation();
+  initNav();
+  initBackToTop();
+  initEmailCopy();
+  initPrint();
+  initScrollReveal();
+  initMobileMenu();
+  initLightbox();
+  setTimeout(function() { initScrollReveal(); }, 100);
+});
+
+/* ========== Scroll Progress ========== */
+function initScrollProgress() {
+  window.addEventListener('scroll', function() {
+    var scrollTop = window.scrollY;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    document.getElementById('scrollProgress').style.width = progress + '%';
+    // 视差效果：Hero光球随滚动缓慢移动
+    var orbs = document.querySelectorAll('.hero-orb');
+    for (var i = 0; i < orbs.length; i++) {
+      var speed = 0.03 + i * 0.02;
+      orbs[i].style.transform = 'translateY(' + (scrollTop * speed) + 'px)';
+    }
+  });
+}
+
+/* ========== Theme ========== */
+function initTheme() {
+  var saved = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  updateThemeIcon(saved);
+  document.getElementById('themeToggle').addEventListener('click', function() {
+    var current = document.documentElement.getAttribute('data-theme');
+    var next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    updateThemeIcon(next);
+  });
+}
+function updateThemeIcon(theme) {
+  document.getElementById('themeToggle').innerHTML = theme === 'dark' ? '&#9728;&#65039;' : '&#127769;';
+}
+
+/* ========== Hero ========== */
+function renderHero() {
+  var tagsContainer = document.getElementById('heroTags');
+  resume.tags.forEach(function(tag) {
+    var span = document.createElement('span');
+    span.className = 'hero-tag';
+    span.textContent = tag;
+    tagsContainer.appendChild(span);
+  });
+}
+
+/* ========== Highlights ========== */
+function renderHighlights() {
+  var grid = document.getElementById('highlightsGrid');
+  resume.highlights.forEach(function(h, i) {
+    var card = document.createElement('div');
+    card.className = 'highlight-card reveal reveal-delay-' + (i + 1);
+    card.innerHTML =
+      '<span class="highlight-icon">' + h.icon + '</span>' +
+      '<div class="highlight-value">' + h.value + '</div>' +
+      '<div class="highlight-label">' + h.label + '</div>' +
+      '<div class="highlight-desc">' + h.desc + '</div>';
+    grid.appendChild(card);
+  });
+  // 重新触发reveal检测
+  setTimeout(initScrollReveal, 50);
+}
+
+/* ========== Experience Tabs ========== */
+function renderExperience() {
+  var categories = [
+    { key: 'work', label: '工作经历' },
+    { key: 'campus', label: '校园/推广' }
+  ];
+  var tabsContainer = document.getElementById('expTabs');
+  var panelsContainer = document.getElementById('expPanels');
+
+  categories.forEach(function(cat, idx) {
+    var btn = document.createElement('button');
+    btn.className = 'tab-btn' + (idx === 0 ? ' active' : '');
+    btn.textContent = cat.label;
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+    btn.setAttribute('aria-controls', 'exp-panel-' + cat.key);
+    btn.setAttribute('id', 'exp-tab-' + cat.key);
+    btn.setAttribute('tabindex', idx === 0 ? '0' : '-1');
+    btn.dataset.tab = cat.key;
+    btn.addEventListener('click', function() { switchTab('exp', cat.key, categories); });
+    btn.addEventListener('keydown', function(e) { handleTabKeydown(e, 'exp', categories); });
+    tabsContainer.appendChild(btn);
+
+    var panel = document.createElement('div');
+    panel.className = 'tab-panel' + (idx === 0 ? ' active' : '');
+    panel.id = 'exp-panel-' + cat.key;
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', 'exp-tab-' + cat.key);
+
+    var items = resume.experiences.filter(function(exp) { return exp.category === cat.key; });
+    items.forEach(function(exp) {
+      var item = document.createElement('div');
+      item.className = 'timeline-item';
+      var pointsHtml = exp.points.map(function(p) { return '<li>' + p + '</li>'; }).join('');
+      item.innerHTML =
+        '<div class="timeline-header">' +
+          '<div>' +
+            '<div class="timeline-title">' + exp.role + '</div>' +
+            '<div class="timeline-subtitle">' + exp.company + '</div>' +
+          '</div>' +
+          '<div class="timeline-meta">' +
+            '<span>&#128197; ' + exp.period + '</span>' +
+            '<span>&#128205; ' + exp.location + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<ul class="timeline-list">' + pointsHtml + '</ul>';
+      panel.appendChild(item);
+    });
+    panelsContainer.appendChild(panel);
+  });
+}
+
+/* ========== Projects Tabs ========== */
+function renderProjects() {
+  var categories = [{ key: 'tech', label: '技术项目' }];
+  var tabsContainer = document.getElementById('projTabs');
+  var panelsContainer = document.getElementById('projPanels');
+
+  categories.forEach(function(cat, idx) {
+    var btn = document.createElement('button');
+    btn.className = 'tab-btn' + (idx === 0 ? ' active' : '');
+    btn.textContent = cat.label;
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+    btn.setAttribute('aria-controls', 'proj-panel-' + cat.key);
+    btn.setAttribute('id', 'proj-tab-' + cat.key);
+    btn.setAttribute('tabindex', idx === 0 ? '0' : '-1');
+    btn.dataset.tab = cat.key;
+    btn.addEventListener('click', function() { switchTab('proj', cat.key, categories); });
+    btn.addEventListener('keydown', function(e) { handleTabKeydown(e, 'proj', categories); });
+    tabsContainer.appendChild(btn);
+
+    var panel = document.createElement('div');
+    panel.className = 'tab-panel' + (idx === 0 ? ' active' : '');
+    panel.id = 'proj-panel-' + cat.key;
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', 'proj-tab-' + cat.key);
+
+    var grid = document.createElement('div');
+    grid.className = 'projects-grid';
+
+    var items = resume.projects.filter(function(p) { return p.category === cat.key; });
+    items.forEach(function(proj) {
+      var techHtml = proj.tech.map(function(t) { return '<span>' + t + '</span>'; }).join('');
+      var card = document.createElement('div');
+      card.className = 'project-card';
+      card.innerHTML =
+        '<div class="project-card-inner">' +
+          '<div class="project-icon">' + (proj.icon || '') + '</div>' +
+          '<h3>' + proj.name + '</h3>' +
+          '<div class="project-meta">&#128197; ' + proj.period + '</div>' +
+          '<p class="project-desc">' + proj.desc + '</p>' +
+          '<div class="project-tech">' + techHtml + '</div>' +
+        '</div>';
+      grid.appendChild(card);
+    });
+    panel.appendChild(grid);
+    panelsContainer.appendChild(panel);
+  });
+}
+
+/* ========== Tab Switching ========== */
+function switchTab(prefix, key, categories) {
+  categories.forEach(function(cat) {
+    var btn = document.getElementById(prefix + '-tab-' + cat.key);
+    var panel = document.getElementById(prefix + '-panel-' + cat.key);
+    if (cat.key === key) {
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      btn.setAttribute('tabindex', '0');
+      panel.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+      btn.setAttribute('aria-selected', 'false');
+      btn.setAttribute('tabindex', '-1');
+      panel.classList.remove('active');
+    }
+  });
+}
+function handleTabKeydown(e, prefix, categories) {
+  var currentIdx = -1;
+  for (var i = 0; i < categories.length; i++) {
+    if (categories[i].key === e.target.dataset.tab) { currentIdx = i; break; }
+  }
+  if (currentIdx < 0) return;
+  var newIdx = currentIdx;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    e.preventDefault();
+    newIdx = e.key === 'ArrowRight' ? (currentIdx + 1) % categories.length : (currentIdx - 1 + categories.length) % categories.length;
+    switchTab(prefix, categories[newIdx].key, categories);
+    document.getElementById(prefix + '-tab-' + categories[newIdx].key).focus();
+  }
+}
+
+/* ========== Skills ========== */
+function renderSkills() {
+  var grid = document.getElementById('skillsGrid');
+  resume.skills.forEach(function(cat) {
+    var card = document.createElement('div');
+    card.className = 'skill-category';
+    card.innerHTML = '<h3>' + cat.icon + ' ' + cat.category + '</h3>';
+    var content = document.createElement('div');
+    if (cat.type === 'bars') {
+      cat.items.forEach(function(item) {
+        var bar = document.createElement('div');
+        bar.className = 'skill-bar';
+        bar.innerHTML =
+          '<div class="skill-bar-header">' +
+            '<span class="skill-bar-name">' + item.name + '</span>' +
+            '<span class="skill-bar-level">' + item.level + '%</span>' +
+          '</div>' +
+          '<div class="skill-bar-track">' +
+            '<div class="skill-bar-fill" data-width="' + item.level + '%"></div>' +
+          '</div>';
+        content.appendChild(bar);
+      });
+    } else if (cat.type === 'tags') {
+      var tagsDiv = document.createElement('div');
+      tagsDiv.className = 'skill-tags';
+      cat.items.forEach(function(item) {
+        var tag = document.createElement('span');
+        tag.className = 'skill-tag';
+        tag.textContent = item.name;
+        tagsDiv.appendChild(tag);
+      });
+      content.appendChild(tagsDiv);
+    }
+    card.appendChild(content);
+    grid.appendChild(card);
+  });
+
+  // 技能条滚动动画
+  var skillObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var bars = entry.target.querySelectorAll('.skill-bar-fill');
+        bars.forEach(function(bar) { bar.style.width = bar.dataset.width; });
+        skillObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.skill-category').forEach(function(card) { skillObserver.observe(card); });
+}
+
+/* ========== Education & Certificates ========== */
+function renderEducation() {
+  var container = document.getElementById('educationContent');
+  var edu = resume.education;
+  var pointsHtml = edu.points.map(function(p) { return '<li>' + p + '</li>'; }).join('');
+
+  var eduCard = document.createElement('div');
+  eduCard.className = 'edu-card';
+  eduCard.innerHTML =
+    '<h3>' + edu.school + ' &mdash; ' + edu.degree + ' &middot; ' + edu.major + '</h3>' +
+    '<div class="edu-meta">&#128197; ' + edu.period + ' | &#128205; ' + edu.location + '</div>' +
+    '<ul class="timeline-list">' + pointsHtml + '</ul>';
+  container.appendChild(eduCard);
+
+  // ===== 钢琴证书 Gallery =====
+  if (resume.pianoCerts && resume.pianoCerts.length > 0) {
+    var pianoSection = document.createElement('div');
+    pianoSection.className = 'cert-section';
+    pianoSection.innerHTML = '<h3>&#127929; 钢琴证书（十级）</h3>';
+
+    var gallery = document.createElement('div');
+    gallery.className = 'cert-gallery';
+    resume.pianoCerts.forEach(function(cert) {
+      var item = document.createElement('div');
+      item.className = 'cert-gallery-item';
+      item.innerHTML =
+        '<img src="' + cert.file + '" alt="' + cert.label + '" loading="lazy" decoding="async" onerror="this.parentElement.style.display=\'none\'">' +
+        '<div class="cert-overlay">' + cert.label + '</div>';
+      item.addEventListener('click', function() { openLightbox(cert.file); });
+      gallery.appendChild(item);
+    });
+    pianoSection.appendChild(gallery);
+    container.appendChild(pianoSection);
+  }
+
+  // ===== AI证书 + 荣誉证书 =====
+  var otherSection = document.createElement('div');
+  otherSection.className = 'cert-section';
+  otherSection.innerHTML = '<h3>&#127942; 其他证书与荣誉</h3>';
+
+  var otherGallery = document.createElement('div');
+  otherGallery.className = 'cert-gallery';
+
+  // AI证书
+  if (resume.aiCert) {
+    var aiItem = document.createElement('div');
+    aiItem.className = 'cert-gallery-item cert-highlight';
+    aiItem.innerHTML =
+      '<img src="' + resume.aiCert.file + '" alt="' + resume.aiCert.label + '" loading="lazy" decoding="async" onerror="this.parentElement.style.display=\'none\'">' +
+      '<div class="cert-overlay">' + resume.aiCert.label + '</div>';
+    aiItem.addEventListener('click', function() { openLightbox(resume.aiCert.file); });
+    otherGallery.appendChild(aiItem);
+  }
+
+  // 荣誉证书
+  if (resume.honorCert) {
+    var honorItem = document.createElement('div');
+    honorItem.className = 'cert-gallery-item cert-highlight';
+    honorItem.innerHTML =
+      '<img src="' + resume.honorCert.file + '" alt="' + resume.honorCert.label + '" loading="lazy" decoding="async" onerror="this.parentElement.style.display=\'none\'">' +
+      '<div class="cert-overlay">' + resume.honorCert.label + '</div>';
+    honorItem.addEventListener('click', function() { openLightbox(resume.honorCert.file); });
+    otherGallery.appendChild(honorItem);
+  }
+
+  otherSection.appendChild(otherGallery);
+  container.appendChild(otherSection);
+}
+
+/* ========== Lightbox ========== */
+var lightboxImages = [];
+var lightboxIndex = 0;
+
+function initLightbox() {
+  // 收集所有cert-gallery-item中的图片
+  var items = document.querySelectorAll('.cert-gallery-item img');
+  lightboxImages = [];
+  items.forEach(function(img) { lightboxImages.push(img.src); });
+
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+  });
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  document.getElementById('lightboxPrev').addEventListener('click', function(e) {
+    e.stopPropagation();
+    lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length;
+    document.getElementById('lightboxImg').src = lightboxImages[lightboxIndex];
+  });
+  document.getElementById('lightboxNext').addEventListener('click', function(e) {
+    e.stopPropagation();
+    lightboxIndex = (lightboxIndex + 1) % lightboxImages.length;
+    document.getElementById('lightboxImg').src = lightboxImages[lightboxIndex];
+  });
+  document.addEventListener('keydown', function(e) {
+    if (!document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') {
+      lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length;
+      document.getElementById('lightboxImg').src = lightboxImages[lightboxIndex];
+    }
+    if (e.key === 'ArrowRight') {
+      lightboxIndex = (lightboxIndex + 1) % lightboxImages.length;
+      document.getElementById('lightboxImg').src = lightboxImages[lightboxIndex];
+    }
+  });
+}
+
+function openLightbox(src) {
+  lightboxIndex = lightboxImages.indexOf(src);
+  if (lightboxIndex < 0) lightboxIndex = 0;
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ========== Scroll Reveal ========== */
+function initScrollReveal() {
+  var reveals = document.querySelectorAll('.reveal');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(function(el) { observer.observe(el); });
+}
+
+/* ========== Nav ========== */
+function initNav() {
+  document.querySelectorAll('.nav-links a').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      var target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // Active section tracking
+  var sections = document.querySelectorAll('section[id]');
+  var navLinks = document.querySelectorAll('.nav-links a');
+  var secObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        navLinks.forEach(function(link) {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(function(s) { secObserver.observe(s); });
+}
+
+/* ========== Back to Top ========== */
+function initBackToTop() {
+  var btn = document.getElementById('backToTop');
+  window.addEventListener('scroll', function() {
+    btn.classList.toggle('visible', window.scrollY > 500);
+  });
+  btn.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+}
+
+/* ========== Email Copy ========== */
+function initEmailCopy() {
+  document.getElementById('emailBtn').addEventListener('click', function() {
+    navigator.clipboard.writeText(resume.email).then(function() {
+      showToast('邮箱已复制: ' + resume.email);
+    }).catch(function() {
+      showToast('复制失败，邮箱: ' + resume.email);
+    });
+  });
+}
+
+/* ========== Print ========== */
+function initPrint() {
+  document.getElementById('printBtn').addEventListener('click', function() { window.print(); });
+}
+
+/* ========== Toast ========== */
+function showToast(msg) {
+  var toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toast._timeout);
+  toast._timeout = setTimeout(function() { toast.classList.remove('show'); }, 2000);
+}
+
+/* ========== Mobile Menu ========== */
+function initMobileMenu() {
+  var btn = document.getElementById('mobileMenuBtn');
+  var nav = document.getElementById('navLinks');
+  btn.addEventListener('click', function() { nav.classList.toggle('open'); });
+  document.addEventListener('click', function(e) {
+    if (!btn.contains(e.target) && !nav.contains(e.target)) nav.classList.remove('open');
+  });
+}
+
+/* ========== Particle System ========== */
+function initParticles() {
+  var canvas = document.getElementById('particleCanvas');
+  var ctx = canvas.getContext('2d');
+  var particles = [];
+  var maxParticles = 80;
+  var mouseX = -100, mouseY = -100;
+  var colors = ['#818cf8', '#22d3ee', '#f472b6', '#fbbf24', '#a78bfa', '#34d399'];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = document.documentElement.scrollHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function createParticle() {
+    return {
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 4 + 1.5,
+      speedX: (Math.random() - 0.5) * 0.4,
+      speedY: (Math.random() - 0.5) * 0.4,
+      opacity: Math.random() * 0.6 + 0.15,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      life: Math.random() * 300 + 100,
+      maxLife: 400,
+      pulse: Math.random() * Math.PI * 2,
+      pulseSpeed: Math.random() * 0.02 + 0.01
+    };
+  }
+
+  for (var i = 0; i < maxParticles; i++) {
+    particles.push(createParticle());
+  }
+
+  document.addEventListener('mousemove', function(e) {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      p.x += p.speedX;
+      p.y += p.speedY;
+      p.pulse += p.pulseSpeed;
+      if (p.x < -20) p.x = canvas.width + 20;
+      if (p.x > canvas.width + 20) p.x = -20;
+      if (p.y < -20) p.y = canvas.height + 20;
+      if (p.y > canvas.height + 20) p.y = -20;
+
+      // 鼠标吸引效果
+      var dx = mouseX - p.x;
+      var dy = mouseY - p.y;
+      var dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 150) {
+        p.x += dx * 0.003;
+        p.y += dy * 0.003;
+      }
+
+      var currentSize = p.size * (1 + Math.sin(p.pulse) * 0.3);
+      var r = parseInt(p.color.slice(1,3), 16);
+      var g = parseInt(p.color.slice(3,5), 16);
+      var b = parseInt(p.color.slice(5,7), 16);
+
+      // 发光粒子
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, currentSize * 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + (p.opacity * 0.15) + ')';
+      ctx.fill();
+
+      // 核心粒子
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, currentSize, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + p.opacity + ')';
+      ctx.fill();
+    }
+
+    // 连线
+    for (var i = 0; i < particles.length; i++) {
+      for (var j = i + 1; j < particles.length; j++) {
+        var dx = particles[i].x - particles[j].x;
+        var dy = particles[i].y - particles[j].y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 150) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          var alpha = 0.06 * (1 - dist / 150);
+          ctx.strokeStyle = 'rgba(129,140,248,' + alpha + ')';
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+/* ========== Section Decorations Visibility ========== */
+function initFloatingDecors() {
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // 如果元素有 popIn 动画，重置动画
+        if (entry.target.dataset.popin === 'true') {
+          entry.target.style.animation = 'none';
+          entry.target.offsetHeight; // 触发重排
+          entry.target.style.animation = '';
+          entry.target.style.animation = 'decorPopIn 0.7s ease-out forwards';
+          entry.target.style.opacity = '0.75';
+        }
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
+
+  document.querySelectorAll('.section-decor, .cartoon-sticker').forEach(function(el) {
+    observer.observe(el);
+  });
+  // 初始可见的立即显示
+  setTimeout(function() {
+    document.querySelectorAll('.section-decor, .cartoon-sticker').forEach(function(el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        el.classList.add('visible');
+      }
+    });
+  }, 300);
+}
+
+/* ========== Sparkle Mouse Trail ========== */
+function initSparkles() {
+  document.addEventListener('mousemove', function(e) {
+    if (Math.random() > 0.7) {
+      var sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      sparkle.style.left = e.clientX + 'px';
+      sparkle.style.top = e.clientY + 'px';
+      sparkle.style.setProperty('--sx', (Math.random() - 0.5) * 60 + 'px');
+      sparkle.style.setProperty('--sy', (Math.random() - 0.5) * 60 + 'px');
+      sparkle.style.background = ['#6366f1', '#06b6d4', '#ec4899', '#f59e0b'][Math.floor(Math.random() * 4)];
+      document.body.appendChild(sparkle);
+      setTimeout(function() { sparkle.remove(); }, 1500);
+    }
+  });
+}
+</script>
+</body>
+</html>
